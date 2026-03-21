@@ -1,9 +1,12 @@
 import torch
 import torch.nn.functional as F
 from transformers import BertTokenizer, BertForSequenceClassification
+import os
 
 # ---------- CONFIG ----------
-MODEL_DIR = "trained_model"
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.path.join(BASE_DIR, "trained_model")
 MAX_LENGTH = 128
 
 LABELS = ["court_order", "fir"]

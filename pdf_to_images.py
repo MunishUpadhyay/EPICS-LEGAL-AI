@@ -35,6 +35,28 @@ def convert_fir_pdfs_to_images():
 
     print("✅ All FIR PDFs converted to images.")
 
+import tempfile
+
+
+def convert_pdf_to_images(pdf_path):
+    """
+    Convert uploaded PDF into list of image paths (for API usage)
+    """
+    pages = convert_from_path(
+        pdf_path,
+        dpi=300,
+        poppler_path=POPPLER_PATH
+    )
+
+    image_paths = []
+
+    for i, page in enumerate(pages):
+        temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".jpg")
+        page.save(temp_file.name, "JPEG")
+        image_paths.append(temp_file.name)
+
+    return image_paths
+
 
 if __name__ == "__main__":
     convert_fir_pdfs_to_images()
